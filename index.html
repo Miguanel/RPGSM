@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#241d35">
+<title>RPG - SM - Role Player Game Station Master</title>
+<meta name="description" content="Darmowe narzędzie dla Mistrza Gry: karty graczy z ekwipunkiem, statystykami i umiejętnościami oraz kolorowe tarcze losowania. Do każdego systemu RPG. Działa w przeglądarce i na telefonie.">
+<meta property="og:title" content="RPG - SM - Role Player Game Station Master">
+<meta property="og:description" content="Karty graczy i tarcze losowania dla Mistrza Gry. Do każdego systemu RPG.">
+<meta property="og:image" content="icons/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RPG - SM">
+<script>
+/* Uruchomione jako aplikacja (z ikony na telefonie)? Od razu idziemy do narzędzia, bez strony startowej. */
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)location.replace('Karty-graczy.html?app=1');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* RPGSM wspólny wygląd: nocna śliwka, ciepły papier, żarowy akcent; Alegreya + Inter; przyciski min. 44 px */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ee,#121019);--card:light-dark(#ffffff,#1b1725);--panel:light-dark(#efe9e1,#241f31);--ink:light-dark(#1e1a26,#eee9f5);--mut:light-dark(#625b6d,#a9a1b8);--line:light-dark(#e4ded5,#2f2a3c);--band:#241d35;--band2:#33284d;--bandink:#f3eefb;--bandmut:#bdb2d6;--acc:light-dark(#b8391f,#ff7a5c);--hot:#ff6b4a;--ver:light-dark(#1f7368,#55b9aa);--coffee:#c47a1c;--sh:0 1px 2px rgb(30 20 40/.05),0 6px 20px rgb(30 20 40/.06);--gut:clamp(14px,4vw,36px)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Alegreya,Georgia,"Times New Roman",serif;font-weight:800;line-height:1.08;margin:0}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+a{color:inherit}
+.wrap{max-width:1040px;margin:auto;padding:0 var(--gut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 22px;border-radius:999px;font:700 17px/1.2 Inter,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.08)}@media(hover:hover){.btn:hover{transform:translateY(-1px)}}
+.btn svg{width:22px;height:22px;flex:none}
+.b1{background:var(--hot);color:#1d0f0a}
+.b2{background:rgb(255 255 255/.1);color:var(--bandink);border:1px solid rgb(255 255 255/.25)}
+.bc{background:var(--coffee);color:#fff}
+
+/* nagłówek */
+.hero{background:radial-gradient(120% 90% at 85% 10%,#4a3a6e 0,transparent 55%),linear-gradient(160deg,var(--band),var(--band2));color:var(--bandink);padding:max(18px,env(safe-area-inset-top)) 0 clamp(40px,8vw,80px);overflow:hidden}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.logo{display:flex;align-items:center;gap:10px;font:800 22px/1 Alegreya,Georgia,serif;text-decoration:none}
+.logo img{width:36px;height:36px;border-radius:9px}
+.nav .btn{min-height:44px;padding:8px 16px;font-size:15px}
+.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,48px);align-items:center;margin-top:clamp(20px,5vw,48px)}
+.kick{display:block;font:700 12px/1.2 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--bandmut);margin-bottom:10px}
+.hero h1{font-size:clamp(40px,7.5vw,76px)}
+.hero h1 em{font-style:normal;color:var(--hot)}
+.lead{font-size:clamp(17px,2.1vw,20px);color:var(--bandmut);margin:16px 0 26px;max-width:34em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.note{margin-top:14px;font-size:14px;color:var(--bandmut)}
+.art{position:relative;aspect-ratio:1;max-width:400px;width:100%;justify-self:center}
+.art svg{width:100%;height:100%;filter:drop-shadow(0 24px 40px rgb(0 0 0/.35))}
+.spin{transform-origin:50% 50%;animation:sp 24s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}html{scroll-behavior:auto}}
+
+/* sekcje */
+section{padding:clamp(40px,7vw,72px) 0}
+section h2{font-size:clamp(30px,4.6vw,44px);margin-bottom:10px}
+.sub{color:var(--mut);font-size:18px;margin:0 0 28px;max-width:40em}
+.mods{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,30px);box-shadow:var(--sh);display:flex;flex-direction:column;gap:12px}
+.mod .ic{width:56px;height:56px}
+.mod h3{font-size:30px}
+.mod p{margin:0;color:var(--mut)}
+.mod ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.mod li{display:flex;gap:10px;align-items:flex-start}
+.mod li:before{content:"";flex:none;width:10px;height:10px;border-radius:50%;margin-top:8px;background:var(--c)}
+.mod .btn{margin-top:auto;align-self:flex-start}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;gap:14px;align-items:flex-start}
+.feat i{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#fff;background:var(--c)}
+.feat i svg{width:24px;height:24px}
+.feat b{display:block;font-size:17px;margin-bottom:2px}
+.feat span{color:var(--mut);font-size:15px;line-height:1.45}
+.alt{background:var(--panel)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{background:var(--card);border-radius:20px;padding:22px;border:1px solid var(--line);position:relative}
+.steps li:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--band);color:var(--bandink);font:800 22px/1 Alegreya,Georgia,serif;margin-bottom:12px}
+.steps b{display:block;font-size:18px;margin-bottom:4px}
+.steps span{color:var(--mut)}
+.phone{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,4vw,40px);align-items:center;background:linear-gradient(160deg,var(--band),var(--band2));color:var(--bandink);border-radius:28px;padding:clamp(22px,4vw,40px)}
+.phone img{width:clamp(84px,14vw,128px);height:auto;border-radius:24px;box-shadow:0 16px 36px rgb(0 0 0/.4)}
+.phone h2{color:var(--bandink)}
+.phone p{color:var(--bandmut);margin:0 0 18px}
+footer{padding:36px 0 max(36px,env(safe-area-inset-bottom));text-align:center;color:var(--mut);font-size:14px}
+footer .btn{margin-bottom:14px}
+
+/* okno instalacji na telefonie */
+.sheet{position:fixed;inset:auto 0 0 0;z-index:50;background:var(--card);color:var(--ink);border-radius:24px 24px 0 0;box-shadow:0 -12px 40px rgb(0 0 0/.3);padding:20px var(--gut) max(20px,env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1);max-width:560px;margin:auto}
+.sheet.on{transform:none}
+.sheet .top{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.sheet img{width:60px;height:60px;border-radius:14px}
+.sheet h3{font-size:24px}
+.sheet p{margin:0 0 14px;color:var(--mut)}
+.sheet .row{display:flex;gap:10px;flex-wrap:wrap}
+.sheet .row .btn{flex:1 1 160px}
+.sheet .later{background:var(--panel);color:var(--ink)}
+.ios{background:var(--panel);border-radius:16px;padding:12px 14px;margin:0 0 14px;display:grid;gap:8px}
+.ios div{display:flex;gap:10px;align-items:center}
+.ios svg{width:24px;height:24px;flex:none;color:#2d6bd4}
+.ios em{font-style:normal;font-weight:700}
+
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.art{max-width:260px;order:-1}.mods{grid-template-columns:1fr}.feats{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}}
+@media(max-width:560px){.feats{grid-template-columns:1fr}.phone{grid-template-columns:1fr;text-align:left}.ctas .btn{flex:1 1 100%}.nav .btn span{display:none}.art{max-width:200px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <div class="wrap">
+  <div class="nav">
+   <a class="logo" href="./"><img src="icons/icon-192.png" alt="">RPG - SM</a>
+   <a class="btn b2" href="Karty-graczy.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Otwórz narzędzie</span></a>
+  </div>
+  <div class="hgrid">
+   <div>
+    <span class="kick">Role Player Game Station Master</span>
+    <h1>Prowadź sesje RPG <em>bez kartek</em> i bałaganu</h1>
+    <p class="lead">Karty graczy z ekwipunkiem i kolorowe tarcze losowania w jednym miejscu. Do każdej gry: fantasy, sci-fi albo Twojego własnego świata.</p>
+    <div class="ctas">
+     <a class="btn b1" href="Karty-graczy.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Zacznij grać</a>
+     <button class="btn b2" id="bInstall" type="button" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4 3.3 3.3zM5 18h14v2H5z"/></svg>Pobierz na telefon</button>
+    </div>
+    <p class="note">Za darmo. Bez konta. Wszystko zapisuje się w Twoim urządzeniu.</p>
+   </div>
+   <div class="art" aria-hidden="true">
+    <svg viewBox="-120 -130 240 250">
+     <g class="spin">
+      <circle r="112" fill="#f3eefb"/>
+      <path d="M0 0V-102A102 102 0 0 1 88.3 -51z" fill="#ff6b4a"/>
+      <path d="M0 0L88.3 -51A102 102 0 0 1 72 72z" fill="#e8b64a"/>
+      <path d="M0 0L72 72A102 102 0 0 1 -26 98.6z" fill="#55b9aa"/>
+      <path d="M0 0L-26 98.6A102 102 0 0 1 -98 28z" fill="#2d6bd4"/>
+      <path d="M0 0L-98 28A102 102 0 0 1 0 -102z" fill="#8549cf"/>
+      <g fill="#f3eefb"><circle cx="0" cy="-106" r="4"/><circle cx="91.8" cy="-53" r="4"/><circle cx="75" cy="75" r="4"/><circle cx="-27" cy="102.5" r="4"/><circle cx="-102" cy="29" r="4"/></g>
+     </g>
+     <circle r="26" fill="#f3eefb"/><circle r="12" fill="#241d35"/>
+     <path d="M0 -98-18-128h36z" fill="#ff6b4a" stroke="#f3eefb" stroke-width="5" stroke-linejoin="round"/>
+    </svg>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section>
+  <div class="wrap">
+   <h2>Dwa narzędzia, jedna sesja</h2>
+   <p class="sub">Wszystko, czego Mistrz Gry potrzebuje przy stole. Działa na komputerze, tablecie i telefonie.</p>
+   <div class="mods">
+    <article class="mod" style="--c:#55b9aa">
+     <svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect x="8" y="4" width="36" height="44" rx="6" fill="#241d35"/><circle cx="26" cy="20" r="7" fill="#ff6b4a"/><path d="M14 40a12 12 0 0 1 24 0z" fill="#55b9aa"/></svg>
+     <h3>Karty graczy</h3>
+     <p>Dowolna liczba postaci. Każda ma swoją kartę, którą łatwo uzupełnić w trakcie gry.</p>
+     <ul>
+      <li>Statystyki, zdrowie, pancerz i umiejętności</li>
+      <li>Ekwipunek na postaci: ubranie, broń, zbroja</li>
+      <li>Torba na łupy zdobyte w walce</li>
+      <li>Przedmioty z dowolnymi statystykami, które wymyślisz</li>
+      <li>Rasy i klasy, jeśli Twoja gra ich używa</li>
+     </ul>
+     <a class="btn b1" href="Karty-graczy.html">Otwórz karty</a>
+    </article>
+    <article class="mod" style="--c:#ff6b4a">
+     <svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="27" r="22" fill="#241d35"/><path d="M26 27V7a20 20 0 0 1 17 10z" fill="#ff6b4a"/><path d="M26 27l17-10a20 20 0 0 1-4 24z" fill="#e8b64a"/><path d="M26 27l13 14A20 20 0 0 1 8 33z" fill="#55b9aa"/><circle cx="26" cy="27" r="5" fill="#fff"/></svg>
+     <h3>Tarcze losowania</h3>
+     <p>Zbuduj własne koło fortuny i zakręć nim, gdy los ma zdecydować.</p>
+     <ul>
+      <li>Każde pole ma nazwę, kolor i procent szansy</li>
+      <li>Kręcące się koło z dźwiękiem</li>
+      <li>Pola, które mogą wypaść tylko kilka razy</li>
+      <li>Szybki rzut na umiejętność lub przedmiot: sukces czy porażka?</li>
+     </ul>
+     <a class="btn b1" href="Losowanie.html">Otwórz tarcze</a>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section class="alt">
+  <div class="wrap">
+   <h2>Co jeszcze potrafi</h2>
+   <p class="sub">To szkielet. Ty decydujesz, jak wygląda Twoja gra.</p>
+   <div class="feats">
+    <div class="feat" style="--c:#ff6b4a"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 4h2v16h-2zM4 11h16v2H4z"/></svg></i><div><b>Kreator nowej gry</b><span>Kilka prostych pytań i gra jest gotowa.</span></div></div>
+    <div class="feat" style="--c:#2d6bd4"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 3 15.5-3.5 1z"/></svg></i><div><b>Biblioteka gier</b><span>Kilka kampanii naraz. Wracasz do każdej jednym kliknięciem.</span></div></div>
+    <div class="feat" style="--c:#1b8a57"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 6h10v2H4zM17 6h3v2h-3zM4 16h4v2H4zM11 16h9v2h-9zM14 4h3v6h-3zM8 14h3v6H8z"/></svg></i><div><b>Dowolny system</b><span>Własne statystyki, miejsca na ekwipunek, rasy i klasy.</span></div></div>
+    <div class="feat" style="--c:#8549cf"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3l5 5h-3v6H5V8H2zM17 21l-5-5h3v-6h4v6h3z"/></svg></i><div><b>Kopia w pliku</b><span>Zapisz grę do pliku i wczytaj ją na innym urządzeniu.</span></div></div>
+    <div class="feat" style="--c:#c47a1c"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 3a9 9 0 0 0-9 9H1l4 4 4-4H6a7 7 0 1 1 2 4.9l-1.4 1.4A9 9 0 1 0 13 3zm-1 5v5l4.3 2.5.7-1.2-3.5-2.1V8z"/></svg></i><div><b>Historia zmian</b><span>Widzisz, co się działo z postacią i co wypadło na tarczy.</span></div></div>
+    <div class="feat" style="--c:#0f8a8a"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0l-2 2a12 12 0 0 0-16 0zM6 12.5a9.5 9.5 0 0 1 12 0l-2 2a6.5 6.5 0 0 0-8 0zM12 15.5l3 3-3 3-3-3z"/></svg></i><div><b>Działa bez internetu</b><span>Po instalacji na telefonie działa też offline.</span></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section>
+  <div class="wrap">
+   <h2>Jak zacząć</h2>
+   <p class="sub">Trzy kroki i gracie.</p>
+   <ol class="steps">
+    <li><b>Otwórz narzędzie</b><span>Kreator zapyta, w co chcesz grać.</span></li>
+    <li><b>Dodaj postacie</b><span>Wpisz graczy, ich statystyki i ekwipunek.</span></li>
+    <li><b>Kręć tarczą</b><span>Niech los zdecyduje, co stanie się dalej.</span></li>
+   </ol>
+  </div>
+ </section>
+
+ <section style="padding-top:0">
+  <div class="wrap">
+   <div class="phone">
+    <img src="icons/icon-192.png" alt="Ikona RPG - SM">
+    <div>
+     <h2>Zabierz na sesję w telefonie</h2>
+     <p>Zainstaluj RPG - SM jak zwykłą aplikację. Ikona otworzy od razu narzędzie, bez tej strony.</p>
+     <button class="btn b1" id="bInstall2" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4 3.3 3.3zM5 18h14v2H5z"/></svg>Pobierz na telefon</button>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <a class="btn bc" href="https://buycoffee.to/elmigu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9.5h1.5a2.5 2.5 0 0 1 0 5H17v-2h1.5a.5.5 0 0 0 0-1H17zM3 20h15v2H3z"/></svg>Postaw kawę</a>
+  <div>RPG - SM · Role Player Game Station Master</div>
+ </div>
+</footer>
+
+<!-- okno: zainstaluj na telefonie -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="false" aria-labelledby="shT" hidden>
+ <div class="top"><img src="icons/icon-192.png" alt=""><div><h3 id="shT">Pobrać RPG - SM na telefon?</h3></div></div>
+ <p>Narzędzie będzie na ekranie jak zwykła aplikacja i zadziała też bez internetu.</p>
+ <div class="ios" id="iosHelp" hidden>
+  <div><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l4 4-1.4 1.4L13 5.8V15h-2V5.8L9.4 7.4 8 6zM5 10h4v2H7v8h10v-8h-2v-2h4v12H5z"/></svg><span>1. Kliknij <em>Udostępnij</em> na dole ekranu.</span></div>
+  <div><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm6 5v3H8v2h3v3h2v-3h3v-2h-3V8z"/></svg><span>2. Wybierz <em>Do ekranu początkowego</em>.</span></div>
+ </div>
+ <div class="ios" id="otherHelp" hidden>
+  <div><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm0 6a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm0 6a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg><span>Otwórz menu przeglądarki (⋮) i wybierz <em>Zainstaluj aplikację</em> lub <em>Dodaj do ekranu głównego</em>.</span></div>
+ </div>
+ <div class="row">
+  <button class="btn b1" id="shYes" type="button">Pobierz</button>
+  <button class="btn later" id="shNo" type="button">Nie teraz</button>
+ </div>
+</div>
+
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ const sheet=$('sheet'),ua=navigator.userAgent;
+ const isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const isPhone=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<900;
+ const KEY='rpgsm.install.later';
+ let evt=null;
+
+ // Zapisz pliki narzędzia w telefonie (instalacja + działanie offline)
+ if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+ // Android / Chrome / Edge: przeglądarka sama daje okno instalacji
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();evt=e;$('bInstall').hidden=false;if(isPhone)ask(1200)});
+ addEventListener('appinstalled',()=>{hide();$('bInstall').hidden=true;$('bInstall2').hidden=true});
+
+ function show(){sheet.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>sheet.classList.add('on')))}
+ function hide(){sheet.classList.remove('on');setTimeout(()=>sheet.hidden=true,350)}
+ function ask(delay){
+  const t=+localStorage.getItem(KEY)||0;
+  if(Date.now()-t<3*864e5)return; // "Nie teraz" = nie pytaj przez 3 dni
+  setTimeout(()=>{if(sheet.hidden)show()},delay);
+ }
+ function help(){ // bez okna przeglądarki: pokaż, jak dodać ręcznie
+  $('iosHelp').hidden=!isIOS;$('otherHelp').hidden=isIOS;$('shYes').textContent='Rozumiem';$('shYes').dataset.ok='1';
+ }
+ async function install(){
+  if(evt){evt.prompt();const r=await evt.userChoice.catch(()=>null);evt=null;hide();if(r&&r.outcome==='accepted')$('bInstall').hidden=true;return}
+  help();show();
+ }
+ $('shYes').onclick=()=>{if($('shYes').dataset.ok){hide();return}install()};
+ $('shNo').onclick=()=>{localStorage.setItem(KEY,Date.now());hide()};
+ $('bInstall').onclick=install;$('bInstall2').onclick=install;
+
+ // iPhone / iPad: Safari nie ma okna instalacji, więc pokazujemy instrukcję
+ if(isIOS){$('bInstall').hidden=false;help();if(isPhone)ask(1500)}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "id": "./Karty-graczy.html",
+  "name": "RPG - SM - Role Player Game Station Master",
+  "short_name": "RPG - SM",
+  "description": "Narzędzia GM-a do prowadzenia sesji RPG: karty graczy z ekwipunkiem i tarcze losowania.",
+  "lang": "pl",
+  "start_url": "./Karty-graczy.html?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#241d35",
+  "theme_color": "#241d35",
+  "categories": ["games", "entertainment", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Karty graczy", "url": "./Karty-graczy.html?app=1", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Losowanie", "url": "./Losowanie.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
