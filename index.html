@@ -56,9 +56,7 @@ a{color:inherit}
 .note{margin-top:14px;font-size:14px;color:var(--bandmut)}
 .art{position:relative;aspect-ratio:1;max-width:400px;width:100%;justify-self:center}
 .art svg{width:100%;height:100%;filter:drop-shadow(0 24px 40px rgb(0 0 0/.35))}
-.spin{transform-origin:50% 50%;animation:sp 24s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.spin{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* sekcje */
 section{padding:clamp(40px,7vw,72px) 0}
@@ -66,6 +64,10 @@ section h2{font-size:clamp(30px,4.6vw,44px);margin-bottom:10px}
 .sub{color:var(--mut);font-size:18px;margin:0 0 28px;max-width:40em}
 .mods{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .mod{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,30px);box-shadow:var(--sh);display:flex;flex-direction:column;gap:12px}
+.shot{display:block;margin:calc(-1*clamp(20px,3vw,30px)) calc(-1*clamp(20px,3vw,30px)) 6px;border-radius:24px 24px 0 0;overflow:hidden;background:var(--band);border-bottom:1px solid var(--line);position:relative}
+.shot:before{content:"";display:block;height:22px;background:#1a1427 radial-gradient(circle at 14px 11px,#ff6b4a 4px,transparent 5px),radial-gradient(circle at 30px 11px,#e8b64a 4px,transparent 5px),radial-gradient(circle at 46px 11px,#55b9aa 4px,transparent 5px)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left;transition:transform .4s}
+@media(hover:hover){.shot:hover img{transform:scale(1.03)}}
 .mod .ic{width:56px;height:56px}
 .mod h3{font-size:30px}
 .mod p{margin:0;color:var(--mut)}
@@ -108,7 +110,7 @@ footer .btn{margin-bottom:14px}
 .ios em{font-style:normal;font-weight:700}
 
 @media(max-width:860px){.hgrid{grid-template-columns:1fr}.art{max-width:260px;order:-1}.mods{grid-template-columns:1fr}.feats{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}}
-@media(max-width:560px){.feats{grid-template-columns:1fr}.phone{grid-template-columns:1fr;text-align:left}.ctas .btn{flex:1 1 100%}.nav .btn span{display:none}.art{max-width:200px}}
+@media(max-width:560px){.shot img{aspect-ratio:3/4}.feats{grid-template-columns:1fr}.phone{grid-template-columns:1fr;text-align:left}.ctas .btn{flex:1 1 100%}.nav .btn span{display:none}.art{max-width:200px}}
 </style>
 </head>
 <body>
@@ -131,8 +133,10 @@ footer .btn{margin-bottom:14px}
     <p class="note">Za darmo. Bez konta. Wszystko zapisuje się w Twoim urządzeniu.</p>
    </div>
    <div class="art" aria-hidden="true">
-    <svg viewBox="-120 -130 240 250">
-     <g class="spin">
+    <svg viewBox="0 0 240 250">
+     <g transform="translate(120 130)">
+     <g id="spinW">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="24s" repeatCount="indefinite"/>
       <circle r="112" fill="#f3eefb"/>
       <path d="M0 0V-102A102 102 0 0 1 88.3 -51z" fill="#ff6b4a"/>
       <path d="M0 0L88.3 -51A102 102 0 0 1 72 72z" fill="#e8b64a"/>
@@ -143,6 +147,7 @@ footer .btn{margin-bottom:14px}
      </g>
      <circle r="26" fill="#f3eefb"/><circle r="12" fill="#241d35"/>
      <path d="M0 -98-18-128h36z" fill="#ff6b4a" stroke="#f3eefb" stroke-width="5" stroke-linejoin="round"/>
+     </g>
     </svg>
    </div>
   </div>
@@ -156,6 +161,7 @@ footer .btn{margin-bottom:14px}
    <p class="sub">Wszystko, czego Mistrz Gry potrzebuje przy stole. Działa na komputerze, tablecie i telefonie.</p>
    <div class="mods">
     <article class="mod" style="--c:#55b9aa">
+     <a class="shot" href="Karty-graczy.html" aria-label="Otwórz Karty graczy"><picture><source media="(max-width:560px)" srcset="screens/karty-tel.webp" width="780" height="1120"><img src="screens/karty.webp" width="1280" height="800" loading="lazy" alt="Karta postaci: ekwipunek na postaci, umiejętności z szansą na sukces, zakładki graczy i tarcz"></picture></a>
      <svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect x="8" y="4" width="36" height="44" rx="6" fill="#241d35"/><circle cx="26" cy="20" r="7" fill="#ff6b4a"/><path d="M14 40a12 12 0 0 1 24 0z" fill="#55b9aa"/></svg>
      <h3>Karty graczy</h3>
      <p>Dowolna liczba postaci. Każda ma swoją kartę, którą łatwo uzupełnić w trakcie gry.</p>
@@ -169,6 +175,7 @@ footer .btn{margin-bottom:14px}
      <a class="btn b1" href="Karty-graczy.html">Otwórz karty</a>
     </article>
     <article class="mod" style="--c:#ff6b4a">
+     <a class="shot" href="Losowanie.html" aria-label="Otwórz Tarcze losowania"><picture><source media="(max-width:560px)" srcset="screens/losowanie-tel.webp" width="780" height="1120"><img src="screens/losowanie.webp" width="1280" height="800" loading="lazy" alt="Tarcza losowania Trafienie w walce: kolorowe koło z wynikiem i szansami każdego pola"></picture></a>
      <svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="27" r="22" fill="#241d35"/><path d="M26 27V7a20 20 0 0 1 17 10z" fill="#ff6b4a"/><path d="M26 27l17-10a20 20 0 0 1-4 24z" fill="#e8b64a"/><path d="M26 27l13 14A20 20 0 0 1 8 33z" fill="#55b9aa"/><circle cx="26" cy="27" r="5" fill="#fff"/></svg>
      <h3>Tarcze losowania</h3>
      <p>Zbuduj własne koło fortuny i zakręć nim, gdy los ma zdecydować.</p>
@@ -251,6 +258,7 @@ footer .btn{margin-bottom:14px}
 
 <script>
 (()=>{
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('#spinW animateTransform').forEach(a=>a.remove());
  const $=id=>document.getElementById(id);
  const sheet=$('sheet'),ua=navigator.userAgent;
  const isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
