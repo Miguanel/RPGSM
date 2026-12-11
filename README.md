@@ -45,24 +45,13 @@ Otwórz stronę na telefonie, a pojawi się pytanie, czy pobrać RPG - SM.
 
 Ikona na telefonie otwiera od razu narzędzie, bez strony startowej. Po pierwszym uruchomieniu działa też bez internetu.
 
-> Instalacja działa tylko na stronie z adresem `https://`, na przykład na GitHub Pages. Z pliku otwartego na dysku nie da się zainstalować aplikacji.
-
 ## Gdzie są moje dane?
 
 Wszystko zapisuje się **w Twojej przeglądarce** (localStorage), w urządzeniu, na którym grasz. Nic nie trafia na żaden serwer.
 
-- Każdy adres i każda przeglądarka mają osobne dane. Gra zapisana w pliku z dysku nie pojawi się sama na stronie z GitHuba i odwrotnie.
+- Każda przeglądarka i każde urządzenie mają osobne dane.
 - Żeby przenieść grę na inne urządzenie albo zrobić kopię, wybierz **Menu → Eksport / import**. Gra zapisze się do pliku JSON, który potem wczytasz w drugim miejscu.
 - Wyczyszczenie danych przeglądarki usuwa też zapisane gry, więc rób czasem kopię.
-
-## Publikacja na GitHub Pages
-
-1. Na github.com kliknij **New repository**, nadaj nazwę (np. `rpgsm`) i ustaw **Public**.
-2. Kliknij **uploading an existing file** i przeciągnij całą zawartość tego folderu (pliki oraz foldery `icons` i `screens`). Potem kliknij **Commit changes**.
-3. Wejdź w **Settings → Pages** i w „Branch” wybierz `main` oraz `/ (root)`, a potem **Save**.
-4. Po 1–2 minutach strona działa pod adresem `https://twoja-nazwa.github.io/rpgsm/`.
-
-**Aktualizacja:** wgraj nowe pliki do repozytorium. Jeśli zmieniasz pliki narzędzia, zwiększ też numer wersji w `sw.js` (np. `rpgsm-v3` na `rpgsm-v4`). Wtedy zainstalowane aplikacje na telefonach pobiorą nową wersję.
 
 ## Wesprzyj
 
