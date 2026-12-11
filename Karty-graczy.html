@@ -1109,6 +1109,10 @@ render();renderDTabs();fitRow(document.querySelector('.bar .acts'));setTimeout(p
 try{window.claude?.use?.('downloads').then(d=>{dl=d}).catch(()=>{})}catch(e){}
 }
 </script>
+<script>/* Kuleczki nie wchodzą na górny pasek (ważne na niskich telefonach) */
+(()=>{let q=0;const fit=()=>{q=0;const d=document.getElementById('dots'),h=document.querySelector('header.top');if(!d||!h)return;const m=parseFloat(d.style.marginTop)||0,top=d.getBoundingClientRect().top-m,hb=h.getBoundingClientRect().bottom+8,v=Math.max(0,Math.round(hb-top))+'px';if(d.style.marginTop!==v)d.style.marginTop=v};
+const go=()=>{if(!q)q=requestAnimationFrame(fit)};addEventListener('scroll',go,{passive:true});addEventListener('resize',go);
+new MutationObserver(go).observe(document.getElementById('dotsHost')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style']});const H=document.querySelector('header.top');if(H&&window.ResizeObserver)new ResizeObserver(go).observe(H);go()})();</script>
 <script>/* RPGSM: aplikacja na telefon (działa tylko na stronie https, np. GitHub Pages) */
 if('serviceWorker' in navigator&&location.protocol==='https:'&&self===top&&!/claude|anthropic/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>

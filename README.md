@@ -2,6 +2,8 @@
 
 Darmowe narzędzie dla Mistrza Gry do prowadzenia sesji RPG. Masz w nim **karty graczy z ekwipunkiem** i **kolorowe tarcze losowania** w jednym miejscu. Pasuje do każdej gry: fantasy, sci-fi albo Twojego własnego świata.
 
+**▶ Otwórz: [miguanel.github.io/RPGSM](https://miguanel.github.io/RPGSM/)**
+
 Działa w przeglądarce na komputerze, tablecie i telefonie. Nie trzeba zakładać konta ani niczego instalować na serwerze.
 
 | Karty graczy | Tarcze losowania |
@@ -9,6 +11,8 @@ Działa w przeglądarce na komputerze, tablecie i telefonie. Nie trzeba zakłada
 | ![Karty graczy](screens/karty.webp) | ![Tarcze losowania](screens/losowanie.webp) |
 
 ## Co potrafi
+
+**Karty graczy mają już w sobie tarcze losowania**, więc otwierając karty, masz oba narzędzia naraz. Jeśli potrzebujesz tylko koła, otwórz same tarcze losowania (`Losowanie.html`), bez kart graczy.
 
 **Karty graczy**
 - dowolna liczba postaci, każda z własną kartą,
@@ -29,8 +33,8 @@ Działa w przeglądarce na komputerze, tablecie i telefonie. Nie trzeba zakłada
 | Plik | Co robi |
 |---|---|
 | `index.html` | Strona startowa. Krótko pokazuje narzędzie i proponuje instalację na telefonie. |
-| `Karty-graczy.html` | Główne narzędzie: karty postaci, a w górnym pasku także tarcze losowania. |
-| `Losowanie.html` | Tarcze losowania i ich konfigurator. Działa samo albo wewnątrz Kart graczy. |
+| `Karty-graczy.html` | Główne narzędzie: karty postaci razem z tarczami losowania (w górnym pasku). |
+| `Losowanie.html` | Same tarcze losowania i ich konfigurator, bez kart graczy. Te same tarcze są też w Kartach graczy. |
 | `manifest.webmanifest` | Opis aplikacji na telefon (nazwa, ikony, ekran startowy). |
 | `sw.js` | Zapisuje pliki w telefonie, żeby narzędzie działało też bez internetu. |
 | `icons/` | Ikony aplikacji. |

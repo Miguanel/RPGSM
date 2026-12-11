@@ -62,6 +62,7 @@ a{color:inherit}
 section{padding:clamp(40px,7vw,72px) 0}
 section h2{font-size:clamp(30px,4.6vw,44px);margin-bottom:10px}
 .sub{color:var(--mut);font-size:18px;margin:0 0 28px;max-width:40em}
+.combo{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--hot);border-radius:16px;padding:14px 18px;margin:-8px 0 24px;max-width:46em}
 .mods{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .mod{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,30px);box-shadow:var(--sh);display:flex;flex-direction:column;gap:12px}
 .shot{display:block;margin:calc(-1*clamp(20px,3vw,30px)) calc(-1*clamp(20px,3vw,30px)) 6px;border-radius:24px 24px 0 0;overflow:hidden;background:var(--band);border-bottom:1px solid var(--line);position:relative}
@@ -159,6 +160,7 @@ footer .btn{margin-bottom:14px}
   <div class="wrap">
    <h2>Dwa narzędzia, jedna sesja</h2>
    <p class="sub">Wszystko, czego Mistrz Gry potrzebuje przy stole. Działa na komputerze, tablecie i telefonie.</p>
+   <p class="combo"><b>Karty graczy mają już w sobie tarcze losowania.</b> Wystarczy otworzyć karty i masz oba narzędzia naraz. Potrzebujesz tylko koła? Tarcze losowania możesz też otworzyć osobno, bez kart graczy.</p>
    <div class="mods">
     <article class="mod" style="--c:#55b9aa">
      <a class="shot" href="Karty-graczy.html" aria-label="Otwórz Karty graczy"><picture><source media="(max-width:560px)" srcset="screens/karty-tel.webp" width="780" height="1120"><img src="screens/karty.webp" width="1280" height="800" loading="lazy" alt="Karta postaci: ekwipunek na postaci, umiejętności z szansą na sukces, zakładki graczy i tarcz"></picture></a>
@@ -171,21 +173,22 @@ footer .btn{margin-bottom:14px}
       <li>Torba na łupy zdobyte w walce</li>
       <li>Przedmioty z dowolnymi statystykami, które wymyślisz</li>
       <li>Rasy i klasy, jeśli Twoja gra ich używa</li>
+      <li><b>Tarcze losowania w górnym pasku</b>, pod ręką przy każdej postaci</li>
      </ul>
-     <a class="btn b1" href="Karty-graczy.html">Otwórz karty</a>
+     <a class="btn b1" href="Karty-graczy.html">Otwórz karty i tarcze</a>
     </article>
     <article class="mod" style="--c:#ff6b4a">
      <a class="shot" href="Losowanie.html" aria-label="Otwórz Tarcze losowania"><picture><source media="(max-width:560px)" srcset="screens/losowanie-tel.webp" width="780" height="1120"><img src="screens/losowanie.webp" width="1280" height="800" loading="lazy" alt="Tarcza losowania Trafienie w walce: kolorowe koło z wynikiem i szansami każdego pola"></picture></a>
      <svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="27" r="22" fill="#241d35"/><path d="M26 27V7a20 20 0 0 1 17 10z" fill="#ff6b4a"/><path d="M26 27l17-10a20 20 0 0 1-4 24z" fill="#e8b64a"/><path d="M26 27l13 14A20 20 0 0 1 8 33z" fill="#55b9aa"/><circle cx="26" cy="27" r="5" fill="#fff"/></svg>
      <h3>Tarcze losowania</h3>
-     <p>Zbuduj własne koło fortuny i zakręć nim, gdy los ma zdecydować.</p>
+     <p>Zbuduj własne koło fortuny i zakręć nim, gdy los ma zdecydować. Działają w Kartach graczy, ale też <b>samodzielnie</b>, gdy potrzebujesz tylko losowania.</p>
      <ul>
       <li>Każde pole ma nazwę, kolor i procent szansy</li>
       <li>Kręcące się koło z dźwiękiem</li>
       <li>Pola, które mogą wypaść tylko kilka razy</li>
       <li>Szybki rzut na umiejętność lub przedmiot: sukces czy porażka?</li>
      </ul>
-     <a class="btn b1" href="Losowanie.html">Otwórz tarcze</a>
+     <a class="btn b1" href="Losowanie.html">Otwórz same tarcze</a>
     </article>
    </div>
   </div>

@@ -1,6 +1,6 @@
 /* RPG - SM: pamięć podręczna, żeby narzędzie działało też bez internetu.
    Po każdej zmianie plików podbij numer wersji poniżej. */
-const V = 'rpgsm-v3';
+const V = 'rpgsm-v4';
 const APP = ['Karty-graczy.html', 'Losowanie.html', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',
   'screens/karty.webp', 'screens/losowanie.webp', 'screens/karty-tel.webp', 'screens/losowanie-tel.webp'];
